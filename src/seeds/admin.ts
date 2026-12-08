@@ -1,5 +1,3 @@
-import { NestFactory } from '@nestjs/core'
-import { AppModule } from '../app.module'
 import { ConfigService } from '@nestjs/config'
 import {
   IsEmail,
@@ -10,6 +8,7 @@ import {
 } from 'class-validator'
 import { plainToInstance } from 'class-transformer'
 import { UsersService } from '../users/users.service'
+import { INestApplicationContext } from '@nestjs/common'
 
 class AdminCredentials {
   @IsEmail()
@@ -21,8 +20,7 @@ class AdminCredentials {
   SEED_ADMIN_PASSWORD: string
 }
 
-async function bootstrap() {
-  const app = await NestFactory.createApplicationContext(AppModule)
+export async function admin(app: INestApplicationContext) {
   const configService = app.get(ConfigService)
   const plainObject = {
     SEED_ADMIN_EMAIL: configService.getOrThrow<string>('SEED_ADMIN_EMAIL'),
@@ -42,14 +40,10 @@ async function bootstrap() {
 
   const service = app.get(UsersService)
   const user = await service.getUserByEmail(validatedConfig.SEED_ADMIN_EMAIL)
-  if (user) {
-    await app.close()
-  } else {
+  if (!user) {
     await service.createUser(
       validatedConfig.SEED_ADMIN_EMAIL,
       validatedConfig.SEED_ADMIN_PASSWORD,
     )
-    await app.close()
   }
 }
-void bootstrap()

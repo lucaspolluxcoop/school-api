@@ -113,3 +113,5 @@ export const rolePermissions = pgTable(
 
 export type SelectUser = typeof users.$inferSelect
 export type InsertUser = typeof users.$inferInsert
+
+export type InsertPermission = typeof permissions.$inferInsert

@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common'
 import { DATABASE_CONN } from '../utils/constants/database'
 import { NodePgDatabase } from 'drizzle-orm/node-postgres'
-import { permissions } from '../schema/public'
+import { InsertPermission, permissions } from '../schema/public'
 
 @Injectable()
 export class PermissionsRepository {
@@ -9,5 +9,12 @@ export class PermissionsRepository {
 
   async getAll() {
     return await this.db.select().from(permissions)
+  }
+
+  async bulkCreate(currentPermissions: InsertPermission[]) {
+    return await this.db
+      .insert(permissions)
+      .values(currentPermissions)
+      .onConflictDoNothing()
   }
 }
