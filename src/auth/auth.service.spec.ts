@@ -150,7 +150,7 @@ describe('AuthService', () => {
       expect(fakeJwtService.signAsync).toHaveBeenCalledWith({ sub: user.id })
     })
 
-    it('should return undefined if the user is not finded', async () => {
+    it('should return undefined if the user does not exist', async () => {
       fakeAuthRepository.getUserIdBySession.mockResolvedValue(undefined)
       const refreshToken = faker.string.alphanumeric(128)
       const response = await service.refresh(refreshToken)
@@ -160,6 +160,15 @@ describe('AuthService', () => {
         refreshTokenHash(refreshToken),
       )
       expect(fakeJwtService.signAsync).not.toHaveBeenCalled()
+    })
+
+    it('should rethrow any other error', async () => {
+      const error = new Error('db down')
+      fakeAuthRepository.createSession.mockRejectedValue(error)
+
+      await expect(service.login('test@test.com', '12341234')).rejects.toBe(
+        error,
+      )
     })
   })
 })
