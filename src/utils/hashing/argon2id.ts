@@ -20,25 +20,32 @@ export const argonHashing = async (password: string) => {
 
   const hash = (await argon2('argon2id', params)) as Buffer
 
-  return params.nonce.toString('hex') + '.' + hash.toString('hex')
+  return `$argon2id$v=19$m=${initialParams.memory},t=${initialParams.passes},p=${initialParams.parallelism}$${params.nonce.toString('hex')}$${hash.toString('hex')}`
 }
 
 export const verifyPassword = async (
   hashedPassword: string,
-  password: string,
+  currentPassword: string,
 ) => {
-  const storedFormat = /^[0-9a-f]{32}\.[0-9a-f]{64}$/
+  const storedFormat =
+    /^\$argon2id\$v=19\$m=(\d+),t=(\d+),p=(\d+)\$([0-9a-f]{32})\$([0-9a-f]{64})$/
 
-  if (!storedFormat.test(hashedPassword)) {
+  const match = storedFormat.exec(hashedPassword)
+
+  if (!match) {
     throw new InvalidPasswordFormatError()
   }
-  const [stringNonce, pass] = hashedPassword.split('.')
-  const registeredPassword = Buffer.from(pass, 'hex')
+
+  const [, memory, passes, parallelism, stringNonce, stringHash] = match
+  const registeredPassword = Buffer.from(stringHash, 'hex')
   const nonce = Buffer.from(stringNonce, 'hex')
 
   const params = {
-    ...initialParams,
-    message: password,
+    memory: Number(memory),
+    passes: Number(passes),
+    parallelism: Number(parallelism),
+    tagLength: registeredPassword.length,
+    message: currentPassword,
     nonce,
   }
 
