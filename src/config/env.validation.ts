@@ -1,10 +1,12 @@
-import { plainToInstance } from 'class-transformer'
+import { plainToInstance, Transform } from 'class-transformer'
 import {
+  IsBoolean,
   IsNotEmpty,
   IsNumber,
   IsString,
   Max,
   Min,
+  MinLength,
   validateSync,
 } from 'class-validator'
 
@@ -17,6 +19,21 @@ class EnvironmentVariables {
   @IsString()
   @IsNotEmpty()
   DATABASE_URL: string
+
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(32)
+  JWT_SECRET: string
+
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(16)
+  COOKIE_SECRET: string
+
+  @Transform(({ obj }) => obj.COOKIE_SECURE === 'true')
+  @IsNotEmpty()
+  @IsBoolean()
+  COOKIE_SECURE: boolean
 }
 
 export const validateEnvVariables = (config: Record<string, unknown>) => {
