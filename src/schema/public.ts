@@ -117,3 +117,5 @@ export type InsertUser = typeof users.$inferInsert
 export type InsertPermission = typeof permissions.$inferInsert
 
 export type InsertSchools = typeof schools.$inferInsert
+
+export type InsertRoles = typeof roles.$inferInsert

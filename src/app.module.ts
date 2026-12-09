@@ -10,6 +10,7 @@ import { PermissionsModule } from './permissions/permissions.module'
 import { UsersModule } from './users/users.module'
 import { AuthModule } from './auth/auth.module'
 import { SchoolsModule } from './schools/schools.module'
+import { RolesModule } from './roles/roles.module'
 import cookieParser from 'cookie-parser'
 
 @Module({
@@ -24,6 +25,7 @@ import cookieParser from 'cookie-parser'
     UsersModule,
     AuthModule,
     SchoolsModule,
+    RolesModule,
   ],
   controllers: [AppController],
   providers: [

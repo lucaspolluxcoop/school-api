@@ -12,6 +12,7 @@ async function bootstrap() {
     await adminSeed(app)
     await permissionsSeed(app)
     await schoolsSeed(app)
+    await rolesSeed(app)
   } finally {
     await app.close()
   }
