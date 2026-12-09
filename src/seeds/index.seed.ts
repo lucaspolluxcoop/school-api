@@ -1,16 +1,17 @@
 import { NestFactory } from '@nestjs/core'
 import { AppModule } from '../app.module'
 import { adminSeed } from './admin.seed'
-import { permissionSeeds } from './permissions.seed'
-import { schoolSeed } from './schools.seed'
+import { permissionsSeed } from './permissions.seed'
+import { schoolsSeed } from './schools.seed'
+import { rolesSeed } from './roles.seed'
 
 async function bootstrap() {
   const app = await NestFactory.createApplicationContext(AppModule)
 
   try {
     await adminSeed(app)
-    await permissionSeeds(app)
-    await schoolSeed(app)
+    await permissionsSeed(app)
+    await schoolsSeed(app)
   } finally {
     await app.close()
   }
