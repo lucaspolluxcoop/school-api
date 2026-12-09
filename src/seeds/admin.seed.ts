@@ -20,7 +20,7 @@ class AdminCredentials {
   SEED_ADMIN_PASSWORD: string
 }
 
-export async function admin(app: INestApplicationContext) {
+export async function adminSeed(app: INestApplicationContext) {
   const configService = app.get(ConfigService)
   const plainObject = {
     SEED_ADMIN_EMAIL: configService.getOrThrow<string>('SEED_ADMIN_EMAIL'),

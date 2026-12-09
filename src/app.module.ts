@@ -9,6 +9,7 @@ import { APP_FILTER, APP_PIPE } from '@nestjs/core'
 import { PermissionsModule } from './permissions/permissions.module'
 import { UsersModule } from './users/users.module'
 import { AuthModule } from './auth/auth.module'
+import { SchoolsModule } from './schools/schools.module'
 import cookieParser from 'cookie-parser'
 
 @Module({
@@ -22,6 +23,7 @@ import cookieParser from 'cookie-parser'
     PermissionsModule,
     UsersModule,
     AuthModule,
+    SchoolsModule,
   ],
   controllers: [AppController],
   providers: [
