@@ -1,5 +1,7 @@
-const school_id = '1c0b3b0e-bf00-4078-a9b1-08f8b60e04b9'
-const school_test_id = '833a4faf-ea36-4fb8-af6d-141d81752af2'
+import { UUID_ESCUELA_TEST, UUID_JARDIN_TEST } from './schools'
+
+const school_id = UUID_JARDIN_TEST
+const school_test_id = UUID_ESCUELA_TEST
 
 const is_system = true
 

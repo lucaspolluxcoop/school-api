@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common'
 import { RolesRepository } from './roles.repository'
-import { InsertRolePermissions, InsertRoles } from '../schema/public'
+import {
+  InsertRolePermissions,
+  InsertRoles,
+  InsertUserRoles,
+} from '../schema/public'
 
 @Injectable()
 export class RolesService {
@@ -16,5 +20,9 @@ export class RolesService {
 
   async bulkCreateRolePermissions(rolePermissions: InsertRolePermissions[]) {
     return await this.repository.bulkCreateRolePermissions(rolePermissions)
+  }
+
+  async bulkCreateUserRoles(userRoles: InsertUserRoles[]) {
+    return await this.repository.bulkCreateUserRoles(userRoles)
   }
 }

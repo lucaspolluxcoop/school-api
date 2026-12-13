@@ -1,4 +1,3 @@
-import { ConfigService } from '@nestjs/config'
 import {
   IsEmail,
   IsNotEmpty,
@@ -20,13 +19,14 @@ class AdminCredentials {
   SEED_ADMIN_PASSWORD: string
 }
 
-export async function adminSeed(app: INestApplicationContext) {
-  const configService = app.get(ConfigService)
+export async function adminSeed(
+  app: INestApplicationContext,
+  adminEmail: string,
+  adminPass: string,
+) {
   const plainObject = {
-    SEED_ADMIN_EMAIL: configService.getOrThrow<string>('SEED_ADMIN_EMAIL'),
-    SEED_ADMIN_PASSWORD: configService.getOrThrow<string>(
-      'SEED_ADMIN_PASSWORD',
-    ),
+    SEED_ADMIN_EMAIL: adminEmail,
+    SEED_ADMIN_PASSWORD: adminPass,
   }
 
   const validatedConfig = plainToInstance(AdminCredentials, plainObject)

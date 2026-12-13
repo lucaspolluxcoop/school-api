@@ -4,8 +4,10 @@ import { NodePgDatabase } from 'drizzle-orm/node-postgres'
 import {
   InsertRolePermissions,
   InsertRoles,
+  InsertUserRoles,
   rolePermissions,
   roles,
+  userRoles,
 } from '../schema/public'
 
 @Injectable()
@@ -29,6 +31,13 @@ export class RolesRepository {
     return await this.db
       .insert(rolePermissions)
       .values(currentRolePermissions)
+      .onConflictDoNothing()
+  }
+
+  async bulkCreateUserRoles(currentUserRoles: InsertUserRoles[]) {
+    return await this.db
+      .insert(userRoles)
+      .values(currentUserRoles)
       .onConflictDoNothing()
   }
 }
